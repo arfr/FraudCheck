@@ -17,7 +17,8 @@ class OrderPlacedSubscriber implements EventSubscriberInterface
 
     public function __construct(
         private readonly EntityRepository $tagRepository,
-        private readonly EntityRepository $orderRepository
+        private readonly EntityRepository $orderRepository,
+        private readonly EntityRepository $customerRepository
     ) {
     }
 
@@ -36,6 +37,7 @@ class OrderPlacedSubscriber implements EventSubscriberInterface
         $criteria = new Criteria([$orderId]);
         $criteria->addAssociation('billingAddress');
         $criteria->addAssociation('deliveries.shippingOrderAddress');
+        $criteria->addAssociation('orderCustomer');
 
         /** @var OrderEntity|null $order */
         $order = $this->orderRepository->search($criteria, $context)->first();
@@ -54,6 +56,19 @@ class OrderPlacedSubscriber implements EventSubscriberInterface
                 ],
             ],
         ], $context);
+
+        $customerId = $order->getOrderCustomer()?->getCustomerId();
+
+        if ($customerId !== null) {
+            $this->customerRepository->update([
+                [
+                    'id' => $customerId,
+                    'tags' => [
+                        ['id' => $tagId],
+                    ],
+                ],
+            ], $context);
+        }
     }
 
     private function addressesDiffer(OrderEntity $order): bool

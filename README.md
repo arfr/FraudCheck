@@ -7,7 +7,8 @@ so staff can review them for potential fraud before fulfillment.
 
 - Detects mismatched billing and shipping addresses at checkout
 - Adds a `Potential Fraud` tag to the order automatically
-- Tag is reusable and filterable in the Admin order list
+- **Adds the same tag to the customer** for repeat-offender visibility
+- Tag is reusable and filterable in the Admin order and customer lists
 - Zero-config: install, activate, done
 
 ## Requirements
@@ -56,7 +57,6 @@ Files of interest:
 ## Roadmap
 
 - Make the tag name configurable via plugin settings
-- Optional: also tag the customer (for repeat-offender visibility)
 - Optional: score-based detection (different last name weighs more than street)
 - Hook into Flow Builder to send mail when tag is set
 
