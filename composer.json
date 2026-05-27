@@ -1,0 +1,31 @@
+{
+    "name": "fuhr/fraud-check",
+    "description": "Tags orders where billing and shipping addresses differ",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Fuhr"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fuhr\\FraudCheck\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Fuhr\\FraudCheck\\FraudCheck",
+        "label": {
+            "de-DE": "Fraud Check",
+            "en-GB": "Fraud Check"
+        },
+        "description": {
+            "de-DE": "Markiert Bestellungen mit abweichender Lieferadresse",
+            "en-GB": "Tags orders with differing shipping address"
+        }
+    }
+}
